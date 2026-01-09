@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 interface Reminder {
   id: string;
   text: string;
-  time: Date | null; // null = time not set
+  time: Date | null;
 }
 
 const App: React.FC = () => {
@@ -18,7 +18,6 @@ const App: React.FC = () => {
     isFastModeRef.current = isFastMode;
   }, [isFastMode]);
 
-  // Update current time every second
   useEffect(() => {
     const interval = setInterval(() => {
       if (isFastModeRef.current) {
@@ -30,7 +29,6 @@ const App: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Add reminder (time can be unset)
   const handleAddReminder = () => {
     if (!inputText.trim()) return;
 
@@ -40,8 +38,6 @@ const App: React.FC = () => {
       const now = new Date();
       reminderTime = new Date(now);
       reminderTime.setHours(hours, minutes, 0, 0);
-
-      // If in normal mode and time is in the past, move to next day
       if (!isFastMode && reminderTime <= now) {
         reminderTime.setDate(reminderTime.getDate() + 1);
       }
@@ -56,7 +52,6 @@ const App: React.FC = () => {
     setSelectedTime('');
   };
 
-  // Delete a reminder
   const deleteReminder = (id: string) => {
     setReminders(reminders.filter(r => r.id !== id));
   };
@@ -68,17 +63,15 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 py-10 px-4">
       <div className="max-w-md mx-auto">
-        <h1 className="text-3xl font-bold text-center text-gray-800 mb-8 tracking-tight">
-          Reminder App
-        </h1>
+        <h1 className="text-3xl font-bold text-center text-gray-800 mb-8">Reminder App</h1>
 
-        {/* Live Red Clock */}
+        {/* Red Live Clock */}
         <div
           onClick={() => setIsFastMode(!isFastMode)}
-          className={`text-4xl font-mono font-bold text-center cursor-pointer mb-8 py-4 rounded-xl transition-all duration-300 transform hover:scale-105 ${
+          className={`text-4xl font-mono font-bold text-center cursor-pointer mb-8 py-4 rounded-xl ${
             isFastMode
-              ? 'bg-red-600 text-white shadow-lg animate-pulse'
-              : 'bg-red-500 text-white hover:bg-red-600 shadow-md'
+              ? 'bg-red-600 text-white animate-pulse'
+              : 'bg-red-500 text-white hover:bg-red-600'
           }`}
         >
           {formatTime(currentTime)}
@@ -91,24 +84,23 @@ const App: React.FC = () => {
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             placeholder="Enter reminder..."
-            className="w-full px-4 py-3 mb-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent"
+            className="w-full px-4 py-3 mb-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
           <div className="flex items-center gap-3">
             <input
               type="time"
               value={selectedTime}
               onChange={(e) => setSelectedTime(e.target.value)}
-              className="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400"
+              className="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
             />
             <button
               onClick={handleAddReminder}
               disabled={!inputText.trim()}
-              className={`p-3 rounded-full font-bold text-white transition-all transform hover:scale-105 active:scale-95 ${
+              className={`p-3 rounded-full font-bold text-white ${
                 inputText.trim()
                   ? 'bg-blue-500 hover:bg-blue-600'
                   : 'bg-gray-400 cursor-not-allowed'
               }`}
-              aria-label="Add reminder"
             >
               +
             </button>
@@ -121,51 +113,37 @@ const App: React.FC = () => {
             <p className="text-center text-gray-500 italic">No reminders yet</p>
           ) : (
             reminders.map((reminder) => {
-              const isOverdue =
-                reminder.time !== null && currentTime >= reminder.time;
-
+              const isOverdue = reminder.time !== null && currentTime >= reminder.time;
               return (
                 <div
                   key={reminder.id}
-                  className={`p-4 bg-white rounded-xl shadow-sm border-l-4 transition-all duration-300 flex justify-between items-start ${
+                  className={`p-4 bg-white rounded-xl shadow-sm border-l-4 flex justify-between items-start ${
                     isOverdue
-                      ? 'border-red-500 opacity-90'
+                      ? 'border-red-500'
                       : reminder.time
                       ? 'border-green-500'
                       : 'border-gray-300'
                   }`}
                 >
                   <div>
-                    <span
-                      className={
-                        isOverdue
-                          ? 'line-through text-gray-500'
-                          : 'text-gray-800'
-                      }
-                    >
+                    <span className={isOverdue ? 'line-through text-gray-500' : 'text-gray-800'}>
                       {reminder.text}
                     </span>
                     {!reminder.time && (
                       <span className="text-xs text-orange-500 ml-2">(time not set)</span>
                     )}
                   </div>
-
                   <div className="flex items-center gap-2">
                     {reminder.time && (
-                      <span
-                        className={`text-sm font-mono px-2 py-1 rounded ${
-                          isOverdue
-                            ? 'bg-red-100 text-red-700'
-                            : 'bg-green-100 text-green-700'
-                        }`}
-                      >
+                      <span className={`text-sm font-mono px-2 py-1 rounded ${
+                        isOverdue ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'
+                      }`}>
                         {formatTime(reminder.time)}
                       </span>
                     )}
                     <button
                       onClick={() => deleteReminder(reminder.id)}
                       className="text-red-500 hover:text-red-700 text-lg"
-                      aria-label="Delete"
                     >
                       🗑️
                     </button>
@@ -177,7 +155,7 @@ const App: React.FC = () => {
         </div>
 
         <footer className="mt-12 text-center text-gray-500 text-sm">
-          Click the red clock to toggle fast mode (1 min = 1 sec)
+          Click red clock to toggle fast mode (1 min = 1 sec)
         </footer>
       </div>
     </div>
