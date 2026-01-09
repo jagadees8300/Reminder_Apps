@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/jagadees8300/Reminder_Apps.git/static/css/main.3bb795d5.css",
-    "main.js": "/jagadees8300/Reminder_Apps.git/static/js/main.0d9b6d67.js",
-    "static/js/453.4e166688.chunk.js": "/jagadees8300/Reminder_Apps.git/static/js/453.4e166688.chunk.js",
-    "index.html": "/jagadees8300/Reminder_Apps.git/index.html",
-    "main.3bb795d5.css.map": "/jagadees8300/Reminder_Apps.git/static/css/main.3bb795d5.css.map",
-    "main.0d9b6d67.js.map": "/jagadees8300/Reminder_Apps.git/static/js/main.0d9b6d67.js.map",
-    "453.4e166688.chunk.js.map": "/jagadees8300/Reminder_Apps.git/static/js/453.4e166688.chunk.js.map"
+    "main.css": "/Reminder_Apps.git/static/css/main.3bb795d5.css",
+    "main.js": "/Reminder_Apps.git/static/js/main.b62ad187.js",
+    "static/js/453.4e166688.chunk.js": "/Reminder_Apps.git/static/js/453.4e166688.chunk.js",
+    "index.html": "/Reminder_Apps.git/index.html",
+    "main.3bb795d5.css.map": "/Reminder_Apps.git/static/css/main.3bb795d5.css.map",
+    "main.b62ad187.js.map": "/Reminder_Apps.git/static/js/main.b62ad187.js.map",
+    "453.4e166688.chunk.js.map": "/Reminder_Apps.git/static/js/453.4e166688.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.3bb795d5.css",
-    "static/js/main.0d9b6d67.js"
+    "static/js/main.b62ad187.js"
   ]
 }
